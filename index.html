@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLAYER AI - Secure Parametric Insurance</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <!-- Animated background layers -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <header>
+        <h1><i class="fa-solid fa-shield-halved"></i> TRUSTLAYER AI</h1>
+        <p class="tagline">Secure, Fast, and Fair Insurance System for Delivery Workers</p>
+    </header>
+
+    <main class="container">
+        <!-- 7 REQUIRED CARDS -->
+        <div class="grid-container">
+
+            <!-- CARD 1: Weather & Eligibility -->
+            <div class="glass-card card-weather" id="card-weather-eligibility">
+                <h2><i class="fa-solid fa-cloud-bolt"></i> Weather & Eligibility</h2>
+                <div class="card-content">
+                    <button class="btn-gradient mb-3" id="btn-check-weather" style="margin-bottom: 1rem;"><i
+                            class="fa-solid fa-satellite-dish"></i> Check Weather & Risk Status</button>
+
+                    <div id="weather-display" class="data-display hidden">
+                        <!-- 1. Location -->
+                        <div
+                            style="margin-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.8rem;">
+                            <i class="fa-solid fa-map-location-dot" style="color: var(--accent-primary);"></i> <span
+                                id="weather-city" style="font-weight: 600; font-size: 1.1rem; margin-left:5px;">-</span>
+                            <div class="small-text mt-1" style="color: var(--text-muted);"><i
+                                    class="fa-solid fa-crosshairs"></i> Lat: <span id="w-lat">-</span> | Lon: <span
+                                    id="w-lon">-</span></div>
+                        </div>
+
+                        <!-- 2. Weather Information -->
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                            <div style="display:flex; align-items:center; gap: 10px;">
+                                <i id="weather-icon-symbol" class="fa-solid fa-cloud fa-2x"
+                                    style="color: var(--accent-secondary);"></i>
+                                <span id="weather-condition" style="font-size: 1.2rem; font-weight:600;">-</span>
+                            </div>
+                            <div style="font-size: 1.8rem; font-weight:800;" id="weather-temp">--°C</div>
+                        </div>
+
+                        <!-- 3. Risk Status (CORE LOGIC) -->
+                        <div id="risk-status-box" class="status-badge"
+                            style="width:100%; text-align:center; padding: 12px; margin-top: 10px; font-size: 1rem; border-radius: 10px;">
+                            <i id="risk-status-icon" class="fa-solid fa-circle-check"></i>
+                            <span id="risk-status-text">Checking...</span>
+                        </div>
+
+                        <!-- 4. Action Message -->
+                        <div id="action-message-box"
+                            style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 15px; text-align:center;">
+                            <p id="action-message" style="font-weight: 600; font-size: 0.95rem;">-</p>
+                        </div>
+
+                        <!-- 5. Timestamp -->
+                        <p class="small-text text-center" style="opacity: 0.6; margin-top: 1rem;"><i
+                                class="fa-regular fa-clock"></i> Updated: <span id="weather-time">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: Location & Verification -->
+            <div class="glass-card card-location">
+                <h2><i class="fa-solid fa-map-location-dot"></i> Location Validation</h2>
+                <div class="card-content">
+                    <button class="btn-gradient mb-3" id="btn-location" style="margin-bottom: 1rem;"><i
+                            class="fa-solid fa-location-crosshairs"></i> Update Location & Validate</button>
+
+                    <div id="location-display" class="data-display hidden">
+                        <!-- 1. Location Info -->
+                        <div class="mb-2"
+                            style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.8rem; margin-bottom: 0.8rem;">
+                            <p style="font-weight: 600; font-size: 1.1rem;"><i class="fa-solid fa-city"
+                                    style="color: var(--accent-primary);"></i> <span id="loc-city">-</span></p>
+                            <div class="small-text mt-1" style="color: var(--text-muted);">
+                                Lat: <span id="loc-lat">-</span> | Lon: <span id="loc-lon">-</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Weather Info -->
+                        <div class="mb-2" style="margin-bottom: 0.8rem;">
+                            <p class="small-text" style="color: var(--text-muted); text-transform: uppercase;">Real-Time
+                                Weather</p>
+                            <p style="font-weight: 600;"><i class="fa-solid fa-cloud-sun"></i> <span
+                                    id="loc-weather-cond">-</span> (<span id="loc-weather-temp">--°C</span>)</p>
+                        </div>
+
+                        <!-- 3. News / Event Data -->
+                        <div class="mb-2" style="margin-bottom: 0.8rem;">
+                            <p class="small-text" style="color: var(--text-muted); text-transform: uppercase;">Recent
+                                Local Event:</p>
+                            <p style="font-style: italic; font-size: 0.95rem;"><i class="fa-regular fa-newspaper"></i>
+                                "<span id="loc-news-event">-</span>"</p>
+                        </div>
+
+                        <!-- 4 & 5. Cross Verification Result -->
+                        <div id="loc-verification-box" class="status-badge"
+                            style="width:100%; text-align:center; padding: 12px; margin-top: 10px; font-size: 0.95rem; border-radius: 10px;">
+                            <i id="loc-verification-icon" class="fa-solid fa-spinner fa-spin"></i>
+                            <span id="loc-verification-text">Validating Environment...</span>
+                        </div>
+
+                        <!-- 6. Confidence Indicator -->
+                        <p class="small-text text-center"
+                            style="font-weight: 600; margin-top: 15px; margin-bottom: 5px;">Validation Confidence: <span
+                                id="loc-confidence-val" style="color:var(--accent-primary);">-</span></p>
+
+                        <!-- 7. System Action -->
+                        <div id="loc-action-box"
+                            style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 5px; text-align:center;">
+                            <p id="loc-action-message" style="font-weight: 600; font-size: 0.95rem;">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: Motion Intelligence -->
+            <div class="glass-card card-motion">
+                <h2><i class="fa-solid fa-person-running"></i> Motion Validation</h2>
+                <div class="card-content">
+                    <button class="btn-gradient mb-3" id="btn-motion-analysis" style="margin-bottom: 1rem;"><i
+                            class="fa-solid fa-mobile-screen"></i> Start Motion Analysis</button>
+
+                    <div id="motion-display" class="data-display hidden">
+                        <!-- 1. Motion Status -->
+                        <div class="mb-2"
+                            style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.8rem; margin-bottom: 0.8rem; text-align: center;">
+                            <div class="sensor-ring mx-auto mb-2" id="motion-ring" style="margin: 0 auto 10px auto;">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <p style="font-weight: 600; font-size: 1.1rem;" id="motion-status-main">Analyzing...</p>
+                        </div>
+
+                        <!-- 2 & 3. Intensity and Micro-Movements -->
+                        <div class="mb-2"
+                            style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.8rem;">
+                            <div>
+                                <p class="small-text text-muted"
+                                    style="text-transform: uppercase; color: var(--text-muted); opacity:0.8;">Intensity
+                                </p>
+                                <p style="font-weight: 600;"><span id="motion-variance-val">0.00</span></p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p class="small-text text-muted"
+                                    style="text-transform: uppercase; color: var(--text-muted); opacity:0.8;">
+                                    Micro-Movements</p>
+                                <p style="font-weight: 600;" id="motion-micro-val">Detecting...</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Movement Pattern -->
+                        <div class="mb-2" style="margin-bottom: 0.8rem;">
+                            <p class="small-text text-muted"
+                                style="text-transform: uppercase; color: var(--text-muted); opacity:0.8;">Time-Based
+                                Pattern</p>
+                            <p style="font-style: italic;"><i class="fa-solid fa-clock-rotate-left"></i> <span
+                                    id="motion-pattern-val">-</span></p>
+                        </div>
+
+                        <!-- 5. Sensor Consistency -->
+                        <div class="mb-2" style="margin-bottom: 0.8rem;">
+                            <p class="small-text text-muted"
+                                style="text-transform: uppercase; color: var(--text-muted); opacity:0.8;">GPS vs Sensor
+                                Consistency</p>
+                            <p style="font-weight: 600;"><i class="fa-solid fa-satellite"></i> <span
+                                    id="motion-consistency-val">-</span></p>
+                        </div>
+
+                        <!-- 6. Context-Aware Validation -->
+                        <div class="mb-2" style="margin-bottom: 0.8rem;">
+                            <p class="small-text text-muted"
+                                style="text-transform: uppercase; color: var(--text-muted); opacity:0.8;">Context
+                                Validation (Weather)</p>
+                            <p style="font-weight: 600;"><i class="fa-solid fa-cloud-bolt"></i> <span
+                                    id="motion-context-val">-</span></p>
+                        </div>
+
+                        <!-- 7. Confidence Score -->
+                        <div class="mb-2" style="text-align: center; margin-bottom: 0.8rem;">
+                            <p class="small-text" style="font-weight: 600; font-size: 1rem;">Motion Confidence: <span
+                                    id="motion-confidence-score" style="color:var(--accent-primary);">--% Genuine</span>
+                            </p>
+                        </div>
+
+                        <!-- 8. System Insight Banner -->
+                        <div id="motion-insight-box"
+                            style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 5px; text-align:center;">
+                            <p id="motion-insight-message" style="font-weight: 600; font-size: 0.95rem;">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: Device Trust -->
+            <div class="glass-card card-trust">
+                <h2><i class="fa-solid fa-shield-halved"></i> Device Integrity</h2>
+                <div class="card-content">
+                    <button class="btn-gradient mb-3" id="btn-check-trust"
+                        style="margin-bottom: 1.5rem; width: 100%;"><i class="fa-solid fa-microchip"></i> Check Device
+                        Trust</button>
+
+                    <div id="trust-display" class="data-display hidden text-center">
+
+                        <!-- 1. Circular Trust Score centered at top -->
+                        <div class="trust-meter" style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
+                            <div class="circular-progress" id="trust-progress" style="width: 120px; height: 120px;">
+                                <span class="progress-value" id="trust-score" style="font-size: 2rem;">100%</span>
+                            </div>
+                        </div>
+                        <p id="trust-status"
+                            style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--success);">
+                            Trusted Device</p>
+
+                        <!-- Feature Checks -->
+                        <div
+                            style="background: rgba(0,0,0,0.15); border-radius: 10px; padding: 15px; text-align: left;">
+
+                            <!-- 2. Fake GPS -->
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <i class="fa-solid fa-location-dot" id="icon-fake-gps"
+                                    style="width: 25px; color: var(--success); text-align: center;"></i>
+                                <span id="text-fake-gps"
+                                    style="font-weight: 600; font-size: 0.95rem; margin-left:10px;">No Mock Location
+                                    Detected</span>
+                            </div>
+
+                            <!-- 3. Emulator -->
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <i class="fa-solid fa-mobile-screen-button" id="icon-emulator"
+                                    style="width: 25px; color: var(--success); text-align: center;"></i>
+                                <span id="text-emulator"
+                                    style="font-weight: 600; font-size: 0.95rem; margin-left:10px;">Real Device</span>
+                            </div>
+
+                            <!-- 4. Security Summary -->
+                            <div
+                                style="display: flex; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; margin-top: 5px;">
+                                <i class="fa-solid fa-shield-check" id="icon-security-summary"
+                                    style="width: 25px; color: var(--success); text-align: center;"></i>
+                                <span id="text-security-summary"
+                                    style="font-weight: 800; font-size: 1rem; margin-left:10px;">Device Security:
+                                    Safe</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5: Upload Verification -->
+            <div class="glass-card card-upload">
+                <h2><i class="fa-solid fa-file-shield"></i> Evidence Verification</h2>
+                <div class="card-content">
+                    <!-- Upload State -->
+                    <div class="upload-area" id="upload-area"
+                        style="cursor: pointer; padding: 20px; border: 2px dashed rgba(255,255,255,0.3); border-radius: 10px; text-align: center; margin-bottom: 15px;">
+                        <i class="fa-solid fa-camera fa-3x mb-2" style="color: var(--accent-secondary);"></i>
+                        <p style="font-weight: 600;">Upload Evidence</p>
+                        <p class="small-text text-muted">Tap to capture or upload (JPG/PNG)</p>
+                        <input type="file" id="image-input" accept="image/jpeg, image/png" class="hidden-input"
+                            style="display: none;">
+                    </div>
+
+                    <!-- Preview & Verify State -->
+                    <div id="image-preview-container" class="hidden text-center">
+                        <div style="position: relative; display: inline-block;">
+                            <img id="image-preview" src="" alt="Evidence Preview"
+                                style="max-height: 160px; width: auto; max-width: 100%; border-radius: 10px; margin: 0 auto; display: block; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                            <button class="btn-outline btn-small" id="btn-retake"
+                                style="position: absolute; top: 10px; right: 10px; padding: 5px 10px; background: rgba(0,0,0,0.6); border: none;"><i
+                                    class="fa-solid fa-rotate-right"></i> Retake</button>
+                        </div>
+
+                        <button class="btn-gradient mt-3" id="btn-verify-evidence" style="width: 100%;"><i
+                                class="fa-solid fa-magnifying-glass"></i> Verify Evidence</button>
+                    </div>
+
+                    <!-- Verification Results State -->
+                    <div id="evidence-results" class="data-display hidden text-center mt-3">
+                        <div class="mb-2"
+                            style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.8rem;">
+                            <i id="evidence-icon" class="fa-solid fa-spinner fa-spin fa-2x mb-2"></i>
+                            <p style="font-weight: 800; font-size: 1.1rem;" id="evidence-detection">Analyzing Image...
+                            </p>
+                        </div>
+
+                        <div class="mb-2">
+                            <p class="small-text text-muted" style="text-transform: uppercase;">Confidence Score</p>
+                            <p style="font-weight: 600; font-size: 1.2rem;"><span id="evidence-confidence">--</span>%
+                            </p>
+                        </div>
+
+                        <div id="evidence-status-box"
+                            style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 5px;">
+                            <p id="evidence-status-message" style="font-weight: 600; font-size: 0.95rem;">-</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD 6: Risk Score -->
+            <div class="glass-card card-risk">
+                <h2><i class="fa-solid fa-chart-pie"></i> Risk Analysis</h2>
+                <div class="card-content">
+                    <button class="btn-gradient mb-3" id="btn-submit-claim" style="width: 100%;"><i
+                            class="fa-solid fa-calculator"></i> Calculate Risk Score</button>
+
+                    <div id="loading-spinner" class="hidden text-center" style="margin-top: 20px;">
+                        <div class="spinner mx-auto"></div>
+                        <p class="mt-2" style="font-weight: 600;">Aggregating Data...</p>
+                    </div>
+
+                    <div id="risk-display" class="hidden mt-3 text-center">
+
+                        <!-- 1 & 2. Main Risk Score -->
+                        <div class="risk-score-container text-center mb-3">
+                            <h3
+                                style="margin-bottom: 5px; color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase;">
+                                Overall Risk Metric</h3>
+                            <div class="progress-bar-container" style="height: 12px; margin-bottom: 5px;">
+                                <div class="progress-bar" id="risk-progress-bar"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <span class="risk-value" style="font-size: 2rem; font-weight: 800;"
+                                    id="final-risk-score">0 / 100</span>
+                                <span id="risk-level-text" style="font-weight: 600; font-size: 1.1rem;">-</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. Factors Considered Grid -->
+                        <div
+                            style="background: rgba(0,0,0,0.15); border-radius: 10px; padding: 12px; text-align: left; margin-bottom: 15px;">
+                            <p class="small-text text-muted mb-2"
+                                style="text-transform: uppercase; font-weight: 600; text-align: center;">Vectored Inputs
+                            </p>
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.85rem; text-align: center;">
+                                <div><i class="fa-solid fa-cloud-bolt" style="color:var(--text-muted);"></i> Weather
+                                </div>
+                                <div><i class="fa-solid fa-location-dot" style="color:var(--text-muted);"></i> Location
+                                </div>
+                                <div><i class="fa-solid fa-person-running" style="color:var(--text-muted);"></i> Motion
+                                </div>
+                                <div><i class="fa-solid fa-mobile-screen-button" style="color:var(--text-muted);"></i>
+                                    Device</div>
+                                <div style="grid-column: span 2;"><i class="fa-solid fa-image"
+                                        style="color:var(--text-muted);"></i> Evidence Check</div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Confidence Score -->
+                        <div class="mb-2" style="margin-bottom: 0.8rem;">
+                            <p style="font-weight: 600; font-size: 1rem;"><i class="fa-solid fa-fingerprint"></i>
+                                Confidence: <span id="risk-confidence-score">--% Genuine</span></p>
+                        </div>
+
+                        <!-- 6. Key Insight -->
+                        <div class="mb-2 text-center"
+                            style="font-style: italic; color: var(--text-muted); font-size: 0.95rem;">
+                            <p>"<span id="risk-insight-msg">Awaiting evaluation...</span>"</p>
+                        </div>
+
+                        <!-- 5. Recommended Action -->
+                        <div id="risk-action-box"
+                            style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; margin-top: 15px;">
+                            <p
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px;">
+                                Recommended Action</p>
+                            <p id="risk-action-message" style="font-weight: 800; font-size: 1.1rem;">-</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 7: Final Decision -->
+            <div class="glass-card card-decision full-width">
+                <h2><i class="fa-solid fa-scale-balanced"></i> Final Decision</h2>
+                <div class="card-content result-layout">
+
+                    <p id="decision-placeholder" class="small-text text-center mt-3"
+                        style="font-size: 1.1rem; opacity: 0.7;">Awaiting full evaluation sequence...</p>
+
+                    <div id="decision-display" class="hidden">
+                        <!-- Output Status Box -->
+                        <div class="decision-box" id="decision-box">
+                            <i id="decision-icon" class="fa-solid"></i>
+                            <h3 id="decision-text">Decision Pending</h3>
+                        </div>
+
+                        <!-- Claim Payment Success Output -->
+                        <div id="payout-flow" class="hidden"
+                            style="margin-top: 15px; background: rgba(35, 134, 54, 0.15); border: 1px solid var(--success); padding: 15px; border-radius: 8px;">
+                            <div
+                                style="display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                                <i class="fa-solid fa-money-bill-transfer fa-2x"
+                                    style="color: var(--success); margin-right: 15px;"></i>
+                                <div style="text-align: left;">
+                                    <h4 style="color: var(--success); margin: 0; font-size: 1.1rem;">Automated Payout
+                                        Initiated</h4>
+                                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">Funds settling to
+                                        registered wallet</p>
+                                </div>
+                            </div>
+                            <div
+                                style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; display: flex; justify-content: space-between; font-family: monospace; font-size: 0.95rem;">
+                                <span>TXN_ID: <span id="payout-txn">TRX-00000000</span></span>
+                                <span style="color: var(--success); font-weight: bold;">$250.00 USD</span>
+                            </div>
+                        </div>
+
+                        <!-- Fraud Warning Alert -->
+                        <div id="fraud-warning" class="warning-banner hidden" style="margin-top: 15px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Potential Fraud Ring Detected: Multiple claims from this approximate location
+                                recently.</span>
+                        </div>
+
+                        <!-- Smart Verification Flow Details -->
+                        <div id="verification-flow" class="verification-flow hidden" style="margin-top: 15px;">
+                            <p class="text-center">Secondary verification is required to clear this claim.</p>
+                            <div class="btn-group">
+                                <button class="btn-outline" id="btn-re-capture">Re-capture Photo</button>
+                                <button class="btn-outline" id="btn-re-location">Refresh Location</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Load TensorFlow.js and MobileNet locally for real pixel evaluation -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest"></script>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

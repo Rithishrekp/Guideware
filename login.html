@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLAYER AI - Gateway Login</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--text-muted);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .auth-tab.active {
+            color: var(--accent-primary);
+            border-bottom: 2px solid var(--accent-primary);
+            margin-bottom: -2px;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 10px rgba(111, 66, 193, 0.4);
+        }
+
+        #alert-box {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #verify-device-box {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated background layers -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <header style="margin-top: 5vh;">
+        <h1><i class="fa-solid fa-shield-halved"></i> TRUSTLAYER AI</h1>
+        <p class="tagline">Secure Workforce Gateway</p>
+    </header>
+
+    <main class="container auth-container">
+        <div class="glass-card auth-card">
+
+            <div id="alert-box"></div>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tab-login">Login</div>
+                <div class="auth-tab" id="tab-register">Register</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form active">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user"></i> Worker ID</label>
+                    <input type="text" id="login-id" class="form-control" placeholder="Enter your Work ID" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="login-pwd" class="form-control" placeholder="Enter your Password"
+                        required>
+                </div>
+                <button type="submit" class="btn-gradient"
+                    style="width: 100%; margin-top: 15px; padding: 15px; font-size: 1.1rem;"><i
+                        class="fa-solid fa-right-to-bracket"></i> Login</button>
+
+                <div id="verify-device-box">
+                    <div
+                        style="background: rgba(210, 153, 34, 0.1); border: 1px solid var(--warning); padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+                        <p class="small-text text-center" style="font-weight: 600; color: var(--warning); margin:0;"><i
+                                class="fa-solid fa-triangle-exclamation"></i> New Device Detected — Verification
+                            Required</p>
+                    </div>
+                    <button type="button" id="btn-verify-device" class="btn-outline mx-auto"
+                        style="display: block; width: 100%; padding: 12px;"><i class="fa-solid fa-fingerprint"></i>
+                        Verify and Continue</button>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-id-card-clip"></i> Create Unique Worker ID</label>
+                    <input type="text" id="reg-id" class="form-control" placeholder="Create Unique Work ID" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-key"></i> Create Secure Password</label>
+                    <input type="password" id="reg-pwd" class="form-control" placeholder="Create Secure Password"
+                        required>
+                </div>
+                <button type="submit" class="btn-gradient"
+                    style="width: 100%; margin-top: 15px; padding: 15px; font-size: 1.1rem;"><i
+                        class="fa-solid fa-user-plus"></i> Register Account</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Tab Switching Logic
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const formLogin = document.getElementById('form-login');
+        const formRegister = document.getElementById('form-register');
+        const alertBox = document.getElementById('alert-box');
+        const verifyBox = document.getElementById('verify-device-box');
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            formLogin.classList.add('active');
+            formRegister.classList.remove('active');
+            hideAlert();
+            verifyBox.style.display = 'none';
+        });
+
+        tabRegister.addEventListener('click', () => {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            formRegister.classList.add('active');
+            formLogin.classList.remove('active');
+            hideAlert();
+        });
+
+        const showAlert = (msg, type) => {
+            alertBox.innerHTML = msg;
+            alertBox.style.display = 'block';
+            if (type === 'success') {
+                alertBox.style.background = 'rgba(35, 134, 54, 0.2)';
+                alertBox.style.color = 'var(--success)';
+                alertBox.style.border = '1px solid var(--success)';
+            } else if (type === 'warning') {
+                alertBox.style.background = 'rgba(210, 153, 34, 0.2)';
+                alertBox.style.color = 'var(--warning)';
+                alertBox.style.border = '1px solid var(--warning)';
+            } else {
+                alertBox.style.background = 'rgba(248, 81, 73, 0.2)';
+                alertBox.style.color = 'var(--danger)';
+                alertBox.style.border = '1px solid var(--danger)';
+            }
+        };
+
+        const hideAlert = () => {
+            alertBox.style.display = 'none';
+        };
+
+        // Basic Sandbox Device Fingerprint creation logic
+        const getDeviceID = () => {
+            let id = localStorage.getItem('trustlayer_device_id');
+            if (!id) {
+                id = 'DEV-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now();
+                localStorage.setItem('trustlayer_device_id', id);
+            }
+            return id;
+        };
+
+        // Register Sequence
+        formRegister.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const workerId = document.getElementById('reg-id').value.trim();
+            const pwd = document.getElementById('reg-pwd').value.trim();
+            const deviceId = getDeviceID();
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ worker_id: workerId, password: pwd, device_id: deviceId })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showAlert('<i class="fa-solid fa-check-circle"></i> ' + data.message, 'success');
+                    setTimeout(() => tabLogin.click(), 1800); // Switch to login automatically
+                } else {
+                    showAlert('<i class="fa-solid fa-triangle-exclamation"></i> ' + data.message, 'error');
+                }
+            } catch (err) {
+                showAlert('<i class="fa-solid fa-triangle-exclamation"></i> System error during registry', 'error');
+            }
+        });
+
+        // Login Sequence
+        let pendingWorkerId = null;
+
+        formLogin.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+            verifyBox.style.display = 'none';
+
+            pendingWorkerId = document.getElementById('login-id').value.trim();
+            const pwd = document.getElementById('login-pwd').value.trim();
+            const deviceId = getDeviceID();
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ worker_id: pendingWorkerId, password: pwd, device_id: deviceId })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showAlert('<i class="fa-solid fa-shield-check"></i> ' + data.message, 'success');
+                    sessionStorage.setItem('trustlayer_auth_id', pendingWorkerId);
+                    setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+                } else if (data.requires_verification) {
+                    showAlert('<i class="fa-solid fa-circle-exclamation"></i> ' + data.message, 'warning');
+                    verifyBox.style.display = 'block';
+                } else {
+                    showAlert('<i class="fa-solid fa-xmark"></i> ' + data.message, 'error');
+                }
+            } catch (err) {
+                showAlert('<i class="fa-solid fa-xmark"></i> Invalid ID or Password', 'error');
+            }
+        });
+
+        // Verification Event Handling
+        document.getElementById('btn-verify-device').addEventListener('click', async () => {
+            const deviceId = getDeviceID();
+            try {
+                const res = await fetch('/api/auth/verify_device', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ worker_id: pendingWorkerId, device_id: deviceId })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showAlert('<i class="fa-solid fa-fingerprint"></i> Device Fingerprint Verified Successfully', 'success');
+                    verifyBox.style.display = 'none';
+
+                    setTimeout(() => {
+                        sessionStorage.setItem('trustlayer_auth_id', pendingWorkerId);
+                        window.location.href = '/dashboard';
+                    }, 1200);
+                } else {
+                    showAlert('<i class="fa-solid fa-shield-xmark"></i> ' + data.message, 'error');
+                }
+            } catch (err) {
+                showAlert('<i class="fa-solid fa-shield-xmark"></i> Unauthorized Access', 'error');
+            }
+        });
+    </script>
+</body>
+
+</html>
